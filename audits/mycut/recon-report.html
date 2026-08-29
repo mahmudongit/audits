@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solidity Recon Report</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --bg-row: #1e293b;
+    --bg-row-alt: #0f172a;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --border: #334155;
+    --accent: #3b82f6;
+    --green: #4ade80;
+    --yellow: #facc15;
+    --orange: #fb923c;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    background: var(--bg);
+    color: var(--text);
+    padding: 24px;
+    line-height: 1.6;
+  }
+  h1 { font-size: 1.5rem; margin-bottom: 8px; }
+  h2 { font-size: 1.2rem; margin: 24px 0 12px; color: var(--accent); }
+  h3 { font-size: 1rem; margin: 16px 0 8px; color: var(--text-dim); }
+  .subtitle { color: var(--text-dim); font-size: 0.85rem; margin-bottom: 24px; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .card .value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--accent);
+  }
+  .card .label {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    margin-top: 4px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+  }
+  th, td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+  th {
+    background: var(--bg-card);
+    color: var(--text-dim);
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+  }
+  tr:nth-child(even) td { background: var(--bg-row-alt); }
+  tr:nth-child(odd) td { background: var(--bg-row); }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .bytecode-bar {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--border);
+    overflow: hidden;
+    min-width: 100px;
+  }
+  .bytecode-bar .fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s;
+  }
+  .inheritance-tree {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+  .inheritance-tree .parent {
+    color: var(--accent);
+  }
+  .diff-added { color: var(--green); }
+  .diff-removed { color: var(--red); }
+  .diff-changed { color: var(--yellow); }
+  .section { margin-bottom: 32px; }
+  .expandable { cursor: pointer; }
+  .expandable:hover { color: var(--accent); }
+  details { margin-bottom: 8px; }
+  details summary {
+    cursor: pointer;
+    padding: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.9rem;
+  }
+  details summary:hover { border-color: var(--accent); }
+  details .content {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-top: 0;
+    border-radius: 0 0 4px 4px;
+  }
+  @media (max-width: 768px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+<h1>Solidity Recon Report</h1>
+<div class="subtitle">
+  Target: src | Generated: 2026-08-26T12:29:55.585Z | 
+  Files: 2 | nSLOC: 110
+</div>
+
+<div class="cards">
+  <div class="card">
+    <div class="value">110</div>
+    <div class="label">Total nSLOC</div>
+  </div>
+  <div class="card">
+    <div class="value">13</div>
+    <div class="label">Functions</div>
+  </div>
+  <div class="card">
+    <div class="value">25</div>
+    <div class="label">State Variables</div>
+  </div>
+  <div class="card">
+    <div class="value">0</div>
+    <div class="label">Events</div>
+  </div>
+  <div class="card">
+    <div class="value" style="color: #4ade80">0</div>
+    <div class="label">Avg Complexity</div>
+  </div>
+  <div class="card">
+    <div class="value" style="color: #4ade80">0</div>
+    <div class="label">Max Complexity</div>
+  </div>
+  <div class="card">
+    <div class="value" style="color: #4ade80">0</div>
+    <div class="label">Max Bytecode (bytes)</div>
+  </div>
+</div>
+
+<h2>Per-File Metrics</h2>
+<div class="section">
+<table>
+<thead>
+<tr><th>File</th><th>nSLOC</th><th>Contracts</th><th>Functions</th><th>State Vars</th><th>Events</th><th>Avg Complexity</th></tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><strong>ContestManager.sol</strong></td>
+  <td>46</td>
+  <td>1</td>
+  <td>7</td>
+  <td>9</td>
+  <td>0</td>
+  <td><span class="badge" style="background: #4ade8022; color: #4ade80">0</span></td>
+</tr>
+<tr>
+  <td><strong>Pot.sol</strong></td>
+  <td>64</td>
+  <td>1</td>
+  <td>6</td>
+  <td>16</td>
+  <td>0</td>
+  <td><span class="badge" style="background: #4ade8022; color: #4ade80">0</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2>Contract Details</h2>
+<div class="section">
+
+<details>
+<summary>
+  <strong>ContestManager</strong> 
+  <span style="color: var(--text-dim)">(contract)</span>
+  <span style="color: var(--text-dim)">— ContestManager.sol</span>
+  <span style="color: var(--accent)"> → Ownable</span>
+</summary>
+<div class="content">
+  <h3>Functions (7)</h3>
+  <table>
+  <thead><tr><th>Name</th><th>Visibility</th><th>Mutability</th><th>Complexity</th><th>Params</th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td>createContest</td>
+    <td><span class="badge" style="background: #8b5cf622; color: #8b5cf6">public</span></td>
+    <td>nonpayable</td>
+    <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+    <td>4</td>
+  </tr>
+  <tr>
+    <td>fundContest</td>
+    <td><span class="badge" style="background: #8b5cf622; color: #8b5cf6">public</span></td>
+    <td>nonpayable</td>
+    <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>getContests</td>
+    <td><span class="badge" style="background: #8b5cf622; color: #8b5cf6">public</span></td>
+    <td>nonpayable</td>
+    <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>getContestTotalRewards</td>
+    <td><span class="badge" style="background: #8b5cf622; color: #8b5cf6">public</span></td>
+    <td>nonpayable</td>
+    <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>getContestRemainingRewards</td>
+    <td><span class="badge" style="background: #8b5cf622; color: #8b5cf6">public</span></td>
+    <td>nonpayable</td>
+    <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>closeContest</td>
+    <td><span class="badge" style="background: #8b5cf622; color: #8b5cf6">public</span></td>
+    <td>nonpayable</td>
+    <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>_closeContest</td>
+    <td><span class="badge" style="background: #64748b22; color: #64748b">internal</span></td>
+    <td>nonpayable</td>
+    <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+    <td>1</td>
+  </tr>
+  </tbody>
+  </table>
+  
+  <h3>State Variables (9)</h3>
+  <table>
+  <thead><tr><th>Name</th><th>Type</th><th>Mutability</th><th>Visibility</th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td>token</td>
+    <td><code>IERC20</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>totalRewards</td>
+    <td><code>uint256</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>index</td>
+    <td><code>uint256</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>token</td>
+    <td><code>IERC20</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>totalRewards</td>
+    <td><code>uint256</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>contest</td>
+    <td><code>address</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>contest</td>
+    <td><code>address</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>contest</td>
+    <td><code>address</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>contest</td>
+    <td><code>address</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  </tbody>
+  </table>
+  
+  
+  
+  
+</div>
+</details>
+<details>
+<summary>
+  <strong>Pot</strong> 
+  <span style="color: var(--text-dim)">(contract)</span>
+  <span style="color: var(--text-dim)">— Pot.sol</span>
+  <span style="color: var(--accent)"> → Ownable(msg.sender)</span>
+</summary>
+<div class="content">
+  <h3>Functions (6)</h3>
+  <table>
+  <thead><tr><th>Name</th><th>Visibility</th><th>Mutability</th><th>Complexity</th><th>Params</th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td>claimCut</td>
+    <td><span class="badge" style="background: #8b5cf622; color: #8b5cf6">public</span></td>
+    <td>nonpayable</td>
+    <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>closePot</td>
+    <td><span class="badge" style="background: #3b82f622; color: #3b82f6">external</span></td>
+    <td>nonpayable</td>
+    <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>_transferReward</td>
+    <td><span class="badge" style="background: #64748b22; color: #64748b">internal</span></td>
+    <td>nonpayable</td>
+    <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+    <td>2</td>
+  </tr>
+  <tr>
+    <td>getToken</td>
+    <td><span class="badge" style="background: #8b5cf622; color: #8b5cf6">public</span></td>
+    <td>nonpayable</td>
+    <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>checkCut</td>
+    <td><span class="badge" style="background: #8b5cf622; color: #8b5cf6">public</span></td>
+    <td>nonpayable</td>
+    <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>getRemainingRewards</td>
+    <td><span class="badge" style="background: #8b5cf622; color: #8b5cf6">public</span></td>
+    <td>nonpayable</td>
+    <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+    <td>0</td>
+  </tr>
+  </tbody>
+  </table>
+  
+  <h3>State Variables (16)</h3>
+  <table>
+  <thead><tr><th>Name</th><th>Type</th><th>Mutability</th><th>Visibility</th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td>immutable</td>
+    <td><code>uint256</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>immutable</td>
+    <td><code>uint256</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>immutable</td>
+    <td><code>IERC20</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>remainingRewards</td>
+    <td><code>uint256</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>constant</td>
+    <td><code>uint256</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>token</td>
+    <td><code>IERC20</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>totalRewards</td>
+    <td><code>uint256</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>i</td>
+    <td><code>uint256</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>player</td>
+    <td><code>address</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>reward</td>
+    <td><code>uint256</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>managerCut</td>
+    <td><code>uint256</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>claimantCut</td>
+    <td><code>uint256</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>i</td>
+    <td><code>uint256</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>player</td>
+    <td><code>address</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>reward</td>
+    <td><code>uint256</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  <tr>
+    <td>player</td>
+    <td><code>address</code></td>
+    <td>mutable</td>
+    <td>internal</td>
+  </tr>
+  </tbody>
+  </table>
+  
+  
+  
+  
+</div>
+</details>
+</div>
+
+<h2>Function Complexity Heatmap</h2>
+<div class="section">
+<table>
+<thead>
+<tr><th>#</th><th>Contract</th><th>Function</th><th>Complexity</th><th>Rating</th><th>File</th></tr>
+</thead>
+<tbody>
+
+<tr>
+  <td>1</td>
+  <td>ContestManager</td>
+  <td>createContest</td>
+  <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+  <td>Low</td>
+  <td style="color: var(--text-dim)">ContestManager.sol</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>ContestManager</td>
+  <td>fundContest</td>
+  <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+  <td>Low</td>
+  <td style="color: var(--text-dim)">ContestManager.sol</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>ContestManager</td>
+  <td>getContests</td>
+  <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+  <td>Low</td>
+  <td style="color: var(--text-dim)">ContestManager.sol</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>ContestManager</td>
+  <td>getContestTotalRewards</td>
+  <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+  <td>Low</td>
+  <td style="color: var(--text-dim)">ContestManager.sol</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>ContestManager</td>
+  <td>getContestRemainingRewards</td>
+  <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+  <td>Low</td>
+  <td style="color: var(--text-dim)">ContestManager.sol</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>ContestManager</td>
+  <td>closeContest</td>
+  <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+  <td>Low</td>
+  <td style="color: var(--text-dim)">ContestManager.sol</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>ContestManager</td>
+  <td>_closeContest</td>
+  <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+  <td>Low</td>
+  <td style="color: var(--text-dim)">ContestManager.sol</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>Pot</td>
+  <td>claimCut</td>
+  <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+  <td>Low</td>
+  <td style="color: var(--text-dim)">Pot.sol</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>Pot</td>
+  <td>closePot</td>
+  <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+  <td>Low</td>
+  <td style="color: var(--text-dim)">Pot.sol</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>Pot</td>
+  <td>_transferReward</td>
+  <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+  <td>Low</td>
+  <td style="color: var(--text-dim)">Pot.sol</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td>Pot</td>
+  <td>getToken</td>
+  <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+  <td>Low</td>
+  <td style="color: var(--text-dim)">Pot.sol</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td>Pot</td>
+  <td>checkCut</td>
+  <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+  <td>Low</td>
+  <td style="color: var(--text-dim)">Pot.sol</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td>Pot</td>
+  <td>getRemainingRewards</td>
+  <td><span class="badge" style="background: #4ade8022; color: #4ade80">1</span></td>
+  <td>Low</td>
+  <td style="color: var(--text-dim)">Pot.sol</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</body>
+</html>
